@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -50,7 +51,7 @@ import java.util.Locale
 @Composable
 fun CartScreen(
     viewModel: CartViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -70,7 +71,7 @@ fun CartScreen(
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Tornar a la carta"
+                            contentDescription = "Tornar a la carta",
                         )
                     }
                 },
@@ -79,7 +80,7 @@ fun CartScreen(
                         IconButton(onClick = { viewModel.clearCart() }) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Buidar cistella"
+                                contentDescription = "Buidar cistella",
                             )
                         }
                     }
@@ -99,6 +100,7 @@ fun CartScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
